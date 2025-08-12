@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Tanique Admin API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"email\": \"admin@example.com\", \"password\": \"admin123\" }"
+        },
+        "url": { "raw": "http://localhost:8000/api/admin/login", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "login"] }
+      }
+    },
+    {
+      "name": "Dashboard KPIs",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8000/api/admin/dashboard", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "dashboard"] }
+      }
+    },
+    {
+      "name": "List Vendors",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8000/api/admin/vendors", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "vendors"] }
+      }
+    },
+    {
+      "name": "Approve Vendor",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:8000/api/admin/vendor/1/approve", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "vendor", "1", "approve"] }
+      }
+    },
+    {
+      "name": "Reject Vendor",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:8000/api/admin/vendor/1/reject", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "vendor", "1", "reject"] }
+      }
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8000/api/admin/products", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "products"] }
+      }
+    },
+    {
+      "name": "Approve Product",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:8000/api/admin/product/1/approve", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "product", "1", "approve"] }
+      }
+    },
+    {
+      "name": "Reject Product",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:8000/api/admin/product/1/reject", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "product", "1", "reject"] }
+      }
+    },
+    {
+      "name": "List Orders",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8000/api/admin/orders", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "orders"] }
+      }
+    },
+    {
+      "name": "Assign Vendor to Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"vendor_id\": 1 }"
+        },
+        "url": { "raw": "http://localhost:8000/api/admin/order/1/assign", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "admin", "order", "1", "assign"] }
+      }
+    }
+  ]
+}

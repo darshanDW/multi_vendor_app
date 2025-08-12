@@ -15,6 +15,9 @@ require __DIR__.'/../vendor/autoload.php';
 
 // Bootstrap Laravel and handle the request...
 /** @var Application $app */
+if (!file_exists($app = __DIR__.'/../bootstrap/app.php')) {
+    throw new RuntimeException('The application bootstrap file does not exist.');
+}
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $app->handleRequest(Request::capture());
