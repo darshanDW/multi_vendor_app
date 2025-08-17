@@ -64,4 +64,23 @@ Route::prefix('admin')->group(function () {
 
     Route::get('reports', [ReportController::class, 'index']);
     Route::get('logs', [LogController::class, 'index']);
+    
+// ---------------- Frontend Public Routes ----------------
+Route::get('home', [HomeController::class, 'index']);
+Route::get('categories', [CategoryController::class, 'index']);
+Route::get('products', [ProductController::class, 'index']);
+Route::get('product/{id}', [ProductController::class, 'show']);
+Route::get('search', [SearchController::class, 'search']);
+Route::get('blog', [BlogController::class, 'index']);
+Route::get('cms/{slug}', [FrontendCmsController::class, 'show']);
+Route::get('announcement', [FrontendAnnouncementController::class, 'index']);
+
+// ---------------- Integrated APIs ----------------
+Route::post('logistics/pincode-check', [LogisticsController::class, 'checkPincode']);
+Route::post('logistics/track', [LogisticsController::class, 'trackOrder']);
+Route::post('payment/phonepe', [PaymentController::class, 'phonepe']);
+Route::post('payment/razorpay', [PaymentController::class, 'razorpay']);
+Route::post('order/customize', [IntegratedOrderController::class, 'customize']);
+Route::post('notification/email', [NotificationController::class, 'email']);
+Route::post('notification/sms', [NotificationController::class, 'sms']);
 });
