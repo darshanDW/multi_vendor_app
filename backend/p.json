@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Tanique Customer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/customer/register", "host": ["{{base_url}}"], "path": ["api", "customer", "register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/customer/login", "host": ["{{base_url}}"], "path": ["api", "customer", "login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/customer/dashboard", "host": ["{{base_url}}"], "path": ["api", "customer", "dashboard"] }
+      }
+    },
+    {
+      "name": "Wishlist - Add",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/customer/wishlist/add", "host": ["{{base_url}}"], "path": ["api", "customer", "wishlist", "add"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Cart - Add",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/customer/cart/add", "host": ["{{base_url}}"], "path": ["api", "customer", "cart", "add"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Checkout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/customer/checkout", "host": ["{{base_url}}"], "path": ["api", "customer", "checkout"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"address\": \"123 Main St\",\n  \"customization\": \"Gift wrap, message\",\n  \"payment_method\": \"COD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/customer/orders", "host": ["{{base_url}}"], "path": ["api", "customer", "orders"] }
+      }
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/customer/profile", "host": ["{{base_url}}"], "path": ["api", "customer", "profile"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ]
+}

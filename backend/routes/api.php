@@ -18,7 +18,23 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\VendorController;
-echo"ds";
+// Customer Controllers
+use App\Http\Controllers\Customer\AuthController as CustomerAuthController;
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
+use App\Http\Controllers\Customer\WishlistController;
+use App\Http\Controllers\Customer\CartController;
+use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
+use App\Http\Controllers\Customer\ProfileController;
+use App\Http\Controllers\Customer\ReferralController;
+use App\Http\Controllers\Customer\LoyaltyController;
+use App\Http\Controllers\Customer\SupportController;
+
+// Integrated Controllers
+use App\Http\Controllers\Integrated\LogisticsController;
+use App\Http\Controllers\Integrated\NotificationController;
+use App\Http\Controllers\Integrated\OrderController as IntegratedOrderController;
+use App\Http\Controllers\Integrated\PaymentController;
 // ---------------- Admin Panel ----------------
 Route::prefix('admin')->group(function () {
     Route::post('login', [AuthController::class, 'login']);
@@ -33,7 +49,7 @@ Route::prefix('admin')->group(function () {
     Route::put('product/{id}', [ProductController::class, 'update']);
     Route::delete('product/{id}', [ProductController::class, 'destroy']);
 
-    Route::get('orders', [OrderController::class, 'index']);
+    Route::get('orders', [OrderController::class, 'index']); 
     Route::post('order/{id}/assign', [OrderController::class, 'assignVendor']);
     Route::get('order-tracking/{id}', [OrderController::class, 'track']);
     Route::post('send-as-gift', [OrderController::class, 'sendAsGift']);
@@ -64,6 +80,36 @@ Route::prefix('admin')->group(function () {
 
     Route::get('reports', [ReportController::class, 'index']);
     Route::get('logs', [LogController::class, 'index']);
+});
+    // ---------------- Customer Panel APIs ----------------
+    Route::prefix('customer')->group(function () {
+        Route::post('register', [CustomerAuthController::class, 'register']);
+        Route::post('login', [CustomerAuthController::class, 'login']);
+        Route::post('forgot-password', [CustomerAuthController::class, 'forgotPassword']);
+        Route::get('dashboard', [CustomerDashboardController::class, 'index'])->middleware('auth:api');
+        Route::get('wishlist', [WishlistController::class, 'index'])->middleware('auth:api');
+        Route::post('wishlist/add', [WishlistController::class, 'add'])->middleware('auth:api');
+        Route::post('wishlist/remove', [WishlistController::class, 'remove'])->middleware('auth:api');
+        Route::get('cart', [CartController::class, 'index'])->middleware('auth:api');
+        Route::post('cart/add', [CartController::class, 'add'])->middleware('auth:api');
+        Route::post('cart/update', [CartController::class, 'update'])->middleware('auth:api');
+        Route::post('cart/remove', [CartController::class, 'remove'])->middleware('auth:api');
+        Route::post('checkout', [CustomerOrderController::class, 'checkout'])->middleware('auth:api');
+        Route::get('orders', [CustomerOrderController::class, 'index'])->middleware('auth:api');
+        Route::get('orders/{id}', [CustomerOrderController::class, 'show'])->middleware('auth:api');
+        Route::get('order/track/{id}', [CustomerOrderController::class, 'track'])->middleware('auth:api');
+        Route::post('review', [CustomerReviewController::class, 'store'])->middleware('auth:api');
+        Route::put('review/{id}', [CustomerReviewController::class, 'update'])->middleware('auth:api');
+        Route::get('profile', [ProfileController::class, 'index'])->middleware('auth:api');
+        Route::put('profile', [ProfileController::class, 'update'])->middleware('auth:api');
+        Route::get('referral', [ReferralController::class, 'index'])->middleware('auth:api');
+        Route::post('referral/share', [ReferralController::class, 'share'])->middleware('auth:api');
+        Route::get('loyalty', [LoyaltyController::class, 'index'])->middleware('auth:api');
+        Route::post('loyalty/redeem', [LoyaltyController::class, 'redeem'])->middleware('auth:api');
+        Route::post('support', [SupportController::class, 'store'])->middleware('auth:api');
+        Route::get('newsletter', [ProfileController::class, 'newsletter'])->middleware('auth:api');
+        Route::post('newsletter/subscribe', [ProfileController::class, 'subscribeNewsletter'])->middleware('auth:api');
+    });
     
 // ---------------- Frontend Public Routes ----------------
 Route::get('home', [HomeController::class, 'index']);
@@ -83,4 +129,3 @@ Route::post('payment/razorpay', [PaymentController::class, 'razorpay']);
 Route::post('order/customize', [IntegratedOrderController::class, 'customize']);
 Route::post('notification/email', [NotificationController::class, 'email']);
 Route::post('notification/sms', [NotificationController::class, 'sms']);
-});

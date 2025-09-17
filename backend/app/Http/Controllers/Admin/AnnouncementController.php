@@ -14,7 +14,7 @@ class AnnouncementController extends Controller
     }
 
     public function store(Request $request) {
-        // Dummy create
+        
         return response()->json(['message' => 'Announcement created']);
     }
 }
